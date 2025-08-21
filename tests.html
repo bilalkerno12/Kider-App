@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .image-container {
+  perspective: 1000px;
+}
+
+.image {
+  width: 300px;
+  transition: transform 0.3s ease;
+}
+
+.image.tilt-back {
+  transform: translateZ(-50px) rotateX(10deg); 
+}
+
+    </style>
+</head>
+<body>
+    
+    <div class="image-container">
+        <img src="./images/img/carousel-2 - Copy.jpg" class="image" alt="">
+      </div>
+
+      <script>
+        const image = document.querySelector('.image');
+
+image.addEventListener('click', (event) => {
+  // إضافة كلاس لتحريك الصورة للخلف عند النقر
+  image.classList.add('tilt-back');
+  
+  // إزالة الكلاس بعد مدة زمنية لإرجاع الصورة لوضعها الطبيعي
+  setTimeout(() => {
+    image.classList.remove('tilt-back');
+  }, 500); // 0.5 ثانية
+});
+
+      </script>
+</body>
+</html>
